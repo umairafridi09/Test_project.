@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in - edu/TIRAH</title>
+    <meta name="description" content="Log in to edu/TIRAH.">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style type="text/tailwindcss">
+        @theme {
+            --color-brand: #0D7A94;
+            --color-dark: #191817;
+            --color-soft-sage: #F1F5F2;
+            --color-deep-forest: #123B35;
+            --color-muted-sage: #E3ECE6;
+            --font-body: system-ui;
+            --font-headings: Arial;
+        }
+        @custom-variant dark-theme (&:where(.dark-theme, .dark-theme *));
+    </style>
+</head>
+<body class="m-0 flex min-h-screen flex-col bg-soft-sage font-body leading-[normal] text-dark dark-theme:bg-dark dark-theme:text-[#a9bdb1]">
+    <header class="fixed left-4 top-0 z-[2] w-[calc(100%-2rem)] rounded-bl-2xl rounded-br-2xl border-b border-[rgba(16,27,23,0.15)] backdrop-blur-[12px] dark-theme:border-[rgba(169,189,177,0.2)] dark-theme:bg-transparent">
+        <div class="mx-auto flex w-full items-center justify-between gap-4 px-[clamp(1.25rem,5vw,4rem)] py-[0.6rem] max-[600px]:flex-wrap max-[600px]:px-6 max-[600px]:py-[0.55rem]">
+            <nav class="header-nav flex items-center gap-5 max-[600px]:gap-[0.8rem]" aria-label="Main navigation">
+                <a class="relative text-inherit no-underline transition-colors duration-300 hover:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/edu.tirah.html">Home</a>
+                <a class="relative text-inherit no-underline transition-colors duration-300 hover:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/edu.tirah.html#about">About</a>
+                <a class="relative text-inherit no-underline transition-colors duration-300 hover:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/edu.tirah.html#contact">Contact</a>
+            </nav>
+            <a class="m-0 select-none text-[1.1rem] font-bold font-headings tracking-[.04em] text-dark dark-theme:text-white" href="/edu/edu.tirah.html">edu<span class="text-brand">/</span>TIRAH<span class="text-brand">.</span></a>
+            <div class="flex items-center gap-5 max-[600px]:gap-[0.8rem]">
+                <a class="relative text-inherit no-underline transition-colors duration-300 hover:text-brand aria-[current=location]:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=location]:after:scale-x-100" href="/edu/login" aria-current="location">Log in</a>
+                <a class="relative border border-transparent bg-muted-sage px-[0.9rem] py-[0.55rem] font-bold text-brand no-underline transition-[background-color,color] duration-300 hover:border-brand hover:bg-transparent hover:text-dark dark-theme:bg-deep-forest dark-theme:text-white dark-theme:hover:border-brand dark-theme:hover:bg-transparent dark-theme:hover:text-white" href="/edu/register">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex flex-1 items-center justify-center px-[clamp(1.5rem,5vw,3rem)] pt-28 pb-20">
+        <div class="w-full max-w-md">
+            <header class="mb-8 text-center">
+                <h1 class="m-0 font-headings text-[clamp(2rem,5vw,2.8rem)] font-bold tracking-[.06em] text-dark dark-theme:text-white">LOG IN<span class="text-brand">.</span></h1>
+                <p class="mt-3 text-[1.05rem]">Welcome back to edu/TIRAH</p>
+            </header>
+
+            <div id="login-container" class="overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out" style="max-height: 0px; opacity: 0; pointer-events: none;">
+                <form class="flex flex-col gap-4 border border-[#DCE5DF] bg-white/70 p-6 shadow-sm dark-theme:border-white/10 dark-theme:bg-white/5" id="login-form">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-dark dark-theme:text-white" for="login-email">Email</label>
+                        <input class="w-full border border-[#DCE5DF] bg-muted-sage px-4 py-3 text-dark outline-none transition-colors focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-bold text-dark dark-theme:text-white" for="login-password">Password</label>
+                        <input class="w-full border border-[#DCE5DF] bg-muted-sage px-4 py-3 text-dark outline-none transition-colors focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                    </div>
+                    <button class="mt-2 flex min-h-11 items-center justify-center gap-2 border border-transparent bg-muted-sage px-4 font-bold text-brand transition-colors hover:border-brand hover:bg-transparent hover:text-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand dark-theme:bg-deep-forest dark-theme:text-white dark-theme:hover:border-brand dark-theme:hover:text-white" type="submit">Log in</button>
+                    <p class="m-0 text-center text-sm" id="login-form-status" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="mt-6 flex items-center gap-4 text-sm text-slate-500 dark-theme:text-[#a9bdb1]/70">
+                    <div class="h-px flex-1 bg-[#DCE5DF] dark-theme:bg-white/10"></div>
+                    <span>or</span>
+                    <div class="h-px flex-1 bg-[#DCE5DF] dark-theme:bg-white/10"></div>
+                </div>
+            </div>
+
+            <div id="auth-section" class="mt-4">
+                <button id="auth-toggle" class="group flex w-full min-h-11 items-center justify-center overflow-hidden border border-[#DCE5DF] bg-white/70 text-dark transition-[background-color,color,border-color] duration-300 hover:border-brand hover:bg-transparent hover:text-brand focus-visible:border-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand dark-theme:border-white/10 dark-theme:bg-white/5 dark-theme:text-white dark-theme:hover:border-brand dark-theme:hover:text-brand" type="button" aria-expanded="false" aria-controls="auth-wrapper">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center" aria-hidden="true"><i class="fa-solid fa-shield-halved text-brand"></i></span>
+                    <span class="whitespace-nowrap px-4 text-sm font-bold transition-all duration-300" id="auth-toggle-text">Login through Authentication</span>
+                </button>
+
+                <div id="auth-wrapper" class="overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out" style="max-height: 0px; opacity: 0; pointer-events: none;">
+                    <form id="auth-form" class="mt-4 flex flex-col gap-4 border border-[#DCE5DF] bg-white/70 p-6 shadow-sm dark-theme:border-white/10 dark-theme:bg-white/5">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-bold text-dark dark-theme:text-white" for="auth-username">Username</label>
+                            <input class="w-full border border-[#DCE5DF] bg-muted-sage px-4 py-3 text-dark outline-none transition-colors focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" id="auth-username" name="username" type="text" placeholder="Enter username" autocomplete="username" required>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-bold text-dark dark-theme:text-white" for="auth-passcode">Passcode</label>
+                            <div class="flex justify-between gap-2" id="passcode-digits" role="group" aria-label="6-digit passcode">
+                        <input class="h-12 w-10 border border-[#DCE5DF] bg-muted-sage text-center text-lg font-bold text-dark outline-none transition-colors focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="one-time-code" aria-label="Passcode digit 1 of 6" required>
+                        <input class="h-12 w-10 border border-[#DCE5DF] bg-muted-sage text-center text-lg font-bold text-dark outline-none transition-colors focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="off" aria-label="Passcode digit 2 of 6" required>
+                        <input class="h-12 w-10 border border-[#DCE5DF] bg-muted-sage text-center text-lg font-bold text-dark outline-none transition-colors focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="off" aria-label="Passcode digit 3 of 6" required>
+                        <input class="h-12 w-10 border border-[#DCE5DF] bg-muted-sage text-center text-lg font-bold text-dark outline-none transition-colors focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="off" aria-label="Passcode digit 4 of 6" required>
+                        <input class="h-12 w-10 border border-[#DCE5DF] bg-muted-sage text-center text-lg font-bold text-dark outline-none transition-colors focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="off" aria-label="Passcode digit 5 of 6" required>
+                        <input class="h-12 w-10 border border-[#DCE5DF] bg-muted-sage text-center text-lg font-bold text-dark outline-none transition-colors focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="off" aria-label="Passcode digit 6 of 6" required>
+                    </div>
+                    <input type="hidden" id="auth-passcode" name="passcode">
+                        </div>
+                        <button class="mt-2 flex min-h-11 items-center justify-center gap-2 border border-transparent bg-muted-sage px-4 font-bold text-brand transition-colors hover:border-brand hover:bg-transparent hover:text-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand dark-theme:bg-deep-forest dark-theme:text-white dark-theme:hover:border-brand dark-theme:hover:text-white" type="submit">Submit</button>
+                        <p class="m-0 text-center text-sm" id="auth-form-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full bg-soft-sage dark-theme:bg-dark">
+        <div class="mx-auto flex w-full items-center justify-between gap-4 px-[clamp(1.25rem,5vw,4rem)] py-4 max-[600px]:flex-col max-[600px]:text-center">
+            <div>
+                <p class="m-0 text-[1.0rem]">© 2026 TIRAH. All rights reserved.</p>
+            </div>
+            <div class="flex flex-wrap gap-4 max-[600px]:justify-center">
+                <a class="relative text-[#111827] no-underline transition-colors duration-300 hover:text-brand dark-theme:text-[#a9bdb1] after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/blogs">Blog</a>
+                <span class="text-brand">|</span>
+                <a class="relative text-[#111827] no-underline transition-colors duration-300 hover:text-brand dark-theme:text-[#a9bdb1] after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/faq">FAQ</a>
+                <span class="text-brand">|</span>
+                <a class="relative text-[#111827] no-underline transition-colors duration-300 hover:text-brand dark-theme:text-[#a9bdb1] after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/privacy-policy">Privacy Policy</a>
+                <span class="text-brand">|</span>
+                <a class="relative text-[#111827] no-underline transition-colors duration-300 hover:text-brand dark-theme:text-[#a9bdb1] after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/terms-of-service">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('h1').addEventListener('dblclick', () => {
+            document.body.classList.toggle('dark-theme');
+        });
+        document.querySelector('#login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.querySelector('#login-form-status').textContent = 'Login functionality is not connected yet.';
+        });
+
+        const authToggle = document.querySelector('#auth-toggle');
+        const authWrapper = document.querySelector('#auth-wrapper');
+        const loginContainer = document.querySelector('#login-container');
+        const authToggleText = document.querySelector('#auth-toggle-text');
+        const authFormEl = document.querySelector('#auth-form');
+        let authOpen = false;
+
+        const digitInputs = Array.from(document.querySelectorAll('#passcode-digits input'));
+        digitInputs.forEach((input, idx) => {
+            input.addEventListener('input', function() {
+                this.value = this.value.replace(/[^0-9]/g, '').slice(0, 1);
+                if (this.value && idx < digitInputs.length - 1) {
+                    digitInputs[idx + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace') {
+                    if (this.value) {
+                        this.value = '';
+                    } else if (idx > 0) {
+                        digitInputs[idx - 1].value = '';
+                        digitInputs[idx - 1].focus();
+                    }
+                    e.preventDefault();
+                } else if (e.key === 'ArrowLeft' && idx > 0) {
+                    digitInputs[idx - 1].focus();
+                } else if (e.key === 'ArrowRight' && idx < digitInputs.length - 1) {
+                    digitInputs[idx + 1].focus();
+                }
+            });
+            input.addEventListener('paste', function(e) {
+                e.preventDefault();
+                const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '').slice(0, digitInputs.length - idx);
+                paste.split('').forEach((digit, offset) => {
+                    digitInputs[idx + offset].value = digit;
+                });
+                digitInputs[Math.min(idx + paste.length, digitInputs.length - 1)].focus();
+            });
+        });
+
+        authToggle.addEventListener('click', () => {
+            authOpen = !authOpen;
+            authToggle.setAttribute('aria-expanded', String(authOpen));
+            authWrapper.style.maxHeight = authOpen ? authWrapper.scrollHeight + 'px' : '0px';
+            authWrapper.style.opacity = authOpen ? '1' : '0';
+            authWrapper.style.pointerEvents = authOpen ? 'auto' : 'none';
+            loginContainer.style.maxHeight = authOpen ? '0px' : loginContainer.scrollHeight + 'px';
+            loginContainer.style.opacity = authOpen ? '0' : '1';
+            loginContainer.style.pointerEvents = authOpen ? 'none' : 'auto';
+            if (authOpen) digitInputs[0].focus();
+        });
+
+        window.addEventListener('load', () => {
+            authWrapper.style.maxHeight = '0px';
+            authWrapper.style.opacity = '0';
+            authWrapper.style.pointerEvents = 'none';
+            loginContainer.style.maxHeight = loginContainer.scrollHeight + 'px';
+            loginContainer.style.opacity = '1';
+            loginContainer.style.pointerEvents = 'auto';
+        });
+
+        window.addEventListener('resize', () => {
+            if (authOpen) {
+                authWrapper.style.maxHeight = authWrapper.scrollHeight + 'px';
+            } else {
+                loginContainer.style.maxHeight = loginContainer.scrollHeight + 'px';
+            }
+        });
+
+        authFormEl.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const digits = Array.from(document.querySelectorAll('#passcode-digits input'));
+            const passcode = digits.map(i => i.value).join('');
+            const hidden = document.querySelector('#auth-passcode');
+            if (hidden) hidden.value = passcode;
+            if (!/^\d{6}$/.test(passcode)) {
+                document.querySelector('#auth-form-status').textContent = 'Passcode must be 6 digits.';
+                return;
+            }
+            document.querySelector('#auth-form-status').textContent = 'Authentication login is not connected yet.';
+        });
+    </script>
+</body>
+</html>

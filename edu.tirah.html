@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html class="scroll-smooth snap-y snap-mandatory" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edu/TIRAH</title>
+    <meta name="description" content="edu/TIRAH — A digital platform for learning, knowledge, and growth.">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style type="text/tailwindcss">
+        @theme {
+            --color-brand: #0D7A94;
+            --color-dark: #191817;
+            --color-soft-sage: #F1F5F2;
+            --color-deep-forest: #123B35;
+            --color-muted-sage: #E3ECE6;
+            --font-body: system-ui;
+            --font-headings: Arial;
+        }
+
+        @custom-variant dark-theme (&:where(.dark-theme, .dark-theme *));
+    </style>
+</head>
+<body class="m-0 flex min-h-screen flex-col bg-soft-sage font-body leading-[normal] text-dark dark-theme:bg-dark dark-theme:text-[#a9bdb1]">
+    <header class="fixed left-4 top-0 z-[2] w-[calc(100%-2rem)] rounded-bl-2xl rounded-br-2xl border-b border-[rgba(16,27,23,0.15)] backdrop-blur-[12px] dark-theme:border-[rgba(169,189,177,0.2)] dark-theme:bg-transparent">
+        <div class="mx-auto flex w-full items-center justify-between gap-4 px-[clamp(1.25rem,5vw,4rem)] py-[0.6rem] max-[600px]:flex-wrap max-[600px]:px-6 max-[600px]:py-[0.55rem]">
+            <nav class="header-nav flex items-center gap-5 max-[600px]:gap-[0.8rem]" aria-label="Main navigation">
+                <a class="relative text-inherit no-underline transition-colors duration-300 hover:text-brand aria-[current=location]:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=location]:after:scale-x-100" href="#home">Home</a>
+                <a class="relative text-inherit no-underline transition-colors duration-300 hover:text-brand aria-[current=location]:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=location]:after:scale-x-100" href="#about">About</a>
+                <a class="relative text-inherit no-underline transition-colors duration-300 hover:text-brand aria-[current=location]:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=location]:after:scale-x-100" href="#contact">Contact</a>
+            </nav>
+            <a class="m-0 select-none text-[1.1rem] font-bold font-headings tracking-[.04em] text-dark dark-theme:text-white" href="#">edu<span class="text-brand">/</span>TIRAH<span class="text-brand">.</span></a>
+            <div class="flex items-center gap-5 max-[600px]:gap-[0.8rem]">
+                <a class="relative text-inherit no-underline transition-colors duration-300 hover:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/login">Log in</a>
+                <a class="relative border border-transparent bg-muted-sage px-[0.9rem] py-[0.55rem] font-bold text-brand no-underline transition-[background-color,color] duration-300 hover:border-brand hover:bg-transparent hover:text-dark dark-theme:bg-deep-forest dark-theme:text-white dark-theme:hover:border-brand dark-theme:hover:bg-transparent dark-theme:hover:text-white" href="/edu/register">Register</a>
+            </div>
+        </div>
+    </header>
+    <main class="relative grid min-h-screen w-full flex-1 snap-start snap-always place-items-center px-8 pt-28 pb-20 text-center max-[600px]:px-4 max-[600px]:pt-28 max-[600px]:pb-36" id="home">
+        <div class="flex flex-col items-center">
+            <h1 class="m-0 cursor-pointer select-none font-headings text-[clamp(2.8rem,9vw,5.5rem)] font-bold tracking-[.08em] dark-theme:text-white max-[600px]:text-[clamp(2rem,11vw,2.8rem)]">edu<span class="text-brand">/</span>TIRAH<span class="text-brand">.</span></h1>
+            <p class="my-[1em] text-[1.1rem]">Learning. Knowledge. Growth.</p>
+            <button class="group relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-none border-2 border-brand bg-transparent text-brand shadow-sm transition-[width,background-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:w-36 hover:bg-brand hover:text-white focus-visible:w-36 focus-visible:bg-brand focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand dark-theme:border-brand dark-theme:bg-deep-forest dark-theme:text-white dark-theme:hover:bg-brand dark-theme:focus-visible:bg-brand" type="button" aria-label="Make an inquiry" aria-haspopup="dialog" aria-controls="inquiry-dialog">
+                <span class="absolute inset-y-0 left-0 flex aspect-square items-center justify-center" aria-hidden="true"><i class="fa-solid fa-circle-question text-xl"></i></span>
+                <span class="absolute inset-y-0 left-14 flex items-center whitespace-nowrap text-sm font-bold opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-hover:delay-100 group-focus-visible:opacity-100 group-focus-visible:delay-100">Inquiry</span>
+            </button>
+        </div>
+    </main>
+    <section class="m-0 flex min-h-screen w-full snap-start snap-always flex-col items-center justify-center px-[clamp(1.5rem,5vw,3rem)] pt-28 pb-20 max-[600px]:pb-36" id="about" aria-labelledby="about-title">
+        <h2 class="m-0 mb-4 text-[clamp(1.7rem,4vw,2.4rem)] font-bold text-dark dark-theme:text-white" id="about-title">About <span class="font-headings">edu<span class="text-brand">/</span>TIRAH<span class="text-brand">.</span></span></h2>
+        <p class="m-0 max-w-[65ch] text-center text-[1.1rem] leading-[1.8]">We believe learning opens doors to new possibilities. edu/TIRAH brings learning, knowledge, and growth together in one welcoming space, helping people explore ideas and build skills for the future.</p>
+    </section>
+    <section class="m-0 flex min-h-screen w-full snap-start snap-always flex-col items-center justify-center px-[clamp(1.5rem,5vw,3rem)] pt-28 pb-20 max-[600px]:pb-36" id="contact" aria-labelledby="contact-title">
+        <h2 class="m-0 mb-4 text-[clamp(1.7rem,4vw,2.4rem)] font-bold text-dark dark-theme:text-white" id="contact-title">Contact</h2>
+        <p class="m-0 max-w-[65ch] text-center text-[1.1rem] leading-[1.8]">Have a question or want to learn more?</p>
+        <form class="mt-6 flex w-full max-w-md items-center gap-2 rounded-none border border-[#DCE5DF] bg-muted-sage p-1.5 transition-colors focus-within:border-brand dark-theme:border-white/20 dark-theme:bg-white/5" id="contact-form">
+            <label class="sr-only" for="contact-email">Email address</label>
+            <input class="min-w-0 flex-1 border-0 bg-transparent px-4 py-2 text-dark outline-none placeholder:text-slate-500 focus:ring-0 dark-theme:text-[#a9bdb1]" id="contact-email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+            <button class="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-brand bg-transparent text-brand transition-colors hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark-theme:border-white/20 dark-theme:text-[#a9bdb1] dark-theme:hover:border-brand dark-theme:hover:text-white" type="submit" aria-label="Send email"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+        </form>
+        <p class="mt-3 min-h-6 text-sm" id="contact-form-status" role="status" aria-live="polite"></p>
+    </section>
+    <footer class="fixed bottom-0 left-0 z-[2] w-full bg-soft-sage dark-theme:bg-dark">
+        <div class="mx-auto flex w-full items-center justify-between gap-4 px-[clamp(1.25rem,5vw,4rem)] py-4 max-[600px]:flex-col max-[600px]:text-center">
+            <div>
+                <p class="m-0 text-[1.0rem]">
+                    © 2026 TIRAH. All rights reserved.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-4 max-[600px]:justify-center">
+                <a class="relative text-[#111827] no-underline transition-colors duration-300 hover:text-brand dark-theme:bg-dark dark-theme:text-[#a9bdb1] after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="#" target="_blank">Blog</a>
+                <span class="text-brand">|</span>
+                <a class="relative text-[#111827] no-underline transition-colors duration-300 hover:text-brand dark-theme:bg-dark dark-theme:text-[#a9bdb1] after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/faq">FAQ</a>
+                <span class="text-brand">|</span>
+                <a class="relative text-[#111827] no-underline transition-colors duration-300 hover:text-brand dark-theme:bg-dark dark-theme:text-[#a9bdb1] after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/privacy-policy">Privacy Policy</a>
+                <span class="text-brand">|</span>
+                <a class="relative text-[#111827] no-underline transition-colors duration-300 hover:text-brand dark-theme:bg-dark dark-theme:text-[#a9bdb1] after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/terms-of-service">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <dialog class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[90vh] overflow-y-auto rounded-none border border-[#DCE5DF] bg-soft-sage p-6 text-dark shadow-2xl backdrop:bg-dark/60 dark-theme:border-white/15 dark-theme:bg-dark dark-theme:text-[#a9bdb1] max-[600px]:p-5" id="inquiry-dialog" aria-labelledby="inquiry-title">
+        <div class="mb-5 flex items-start justify-between gap-4 border-b border-[#DCE5DF] pb-4 dark-theme:border-white/15">
+            <div class="flex items-start gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center text-xl text-brand" aria-hidden="true"><i class="fa-solid fa-circle-question"></i></span>
+                <div>
+                    <h2 class="m-0 text-xl font-bold text-dark dark-theme:text-white" id="inquiry-title">Send an inquiry</h2>
+                    <p class="mt-1 text-sm text-slate-500 dark-theme:text-[#a9bdb1]">Share your question with our team.</p>
+                </div>
+            </div>
+            <button class="flex h-10 w-10 shrink-0 items-center justify-center text-dark transition-colors hover:bg-muted-sage hover:text-brand focus-visible:outline-2 focus-visible:outline-brand dark-theme:text-white dark-theme:hover:bg-white/10" type="button" aria-label="Close inquiry form" data-close-inquiry><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <form class="flex flex-col gap-4" id="inquiry-form">
+            <div class="grid grid-cols-2 gap-4 max-[600px]:grid-cols-1">
+                <label class="sr-only" for="inquiry-name">Name</label>
+                <input class="w-full border border-[#DCE5DF] bg-muted-sage px-4 py-3 font-normal text-dark outline-none transition-colors duration-300 placeholder:text-slate-500 focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" id="inquiry-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+                <label class="sr-only" for="inquiry-email">Email</label>
+                <input class="w-full border border-[#DCE5DF] bg-muted-sage px-4 py-3 font-normal text-dark outline-none transition-colors duration-300 placeholder:text-slate-500 focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" id="inquiry-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <label class="sr-only" for="inquiry-message">Message</label>
+            <textarea class="min-h-32 w-full resize-y border border-[#DCE5DF] bg-muted-sage px-4 py-3 font-normal text-dark outline-none transition-colors duration-300 placeholder:text-slate-500 focus:border-brand focus:bg-soft-sage dark-theme:border-white/20 dark-theme:bg-white/5 dark-theme:text-white dark-theme:focus:bg-white/10" id="inquiry-message" name="message" placeholder="How can we help?" rows="4" required></textarea>
+            <button class="flex min-h-11 items-center justify-center gap-2 self-end border border-transparent bg-muted-sage px-4 font-bold text-brand transition-colors hover:border-brand hover:bg-transparent hover:text-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand dark-theme:bg-deep-forest dark-theme:text-white dark-theme:hover:border-brand dark-theme:hover:text-white" type="submit">Send inquiry <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+            <p class="m-0 text-sm" id="inquiry-form-status" role="status" aria-live="polite"></p>
+        </form>
+    </dialog>
+    <script>
+        const sectionLinks = document.querySelectorAll('.header-nav a[href^="#"]');
+        const sections = [...sectionLinks]
+            .map(link => document.querySelector(link.getAttribute('href')))
+            .filter(Boolean);
+
+        function updateActiveSection() {
+            const headerBottom = document.querySelector('header').getBoundingClientRect().bottom;
+            const footerTop = document.querySelector('footer').getBoundingClientRect().top;
+            const viewportCenter = (headerBottom + footerTop) / 2;
+            const activeSection = sections.find(section => {
+                const rect = section.getBoundingClientRect();
+                return rect.top <= viewportCenter && rect.bottom > viewportCenter;
+            }) ?? sections[0];
+
+            if (!activeSection) return;
+
+            sectionLinks.forEach(link => {
+                if (link.getAttribute('href') === `#${activeSection.id}`) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        updateActiveSection();
+        window.addEventListener('scroll', updateActiveSection, { passive: true });
+        window.addEventListener('resize', updateActiveSection);
+
+        const inquiryDialog = document.querySelector('#inquiry-dialog');
+        const inquiryButton = document.querySelector('[aria-controls="inquiry-dialog"]');
+
+        inquiryButton.addEventListener('click', () => {
+            inquiryDialog.showModal();
+            document.querySelector('#inquiry-name').focus();
+        });
+
+        inquiryDialog.querySelector('[data-close-inquiry]').addEventListener('click', () => {
+            inquiryDialog.close();
+            inquiryButton.focus();
+        });
+
+        inquiryDialog.addEventListener('click', event => {
+            if (event.target === inquiryDialog) {
+                inquiryDialog.close();
+                inquiryButton.focus();
+            }
+        });
+
+        document.querySelector('#inquiry-form').addEventListener('submit', event => {
+            event.preventDefault();
+            document.querySelector('#inquiry-form-status').textContent = 'Message delivery is not connected yet. Please contact us through TIRAH.org.';
+        });
+
+        document.querySelector('#contact-form').addEventListener('submit', event => {
+            event.preventDefault();
+            document.querySelector('#contact-form-status').textContent = 'Email delivery is not connected yet. Please contact us through TIRAH.org.';
+        });
+
+        document.querySelector('h1').addEventListener('dblclick', () => {
+            document.body.classList.toggle('dark-theme');
+        });
+    </script>
+</body>
+</html>

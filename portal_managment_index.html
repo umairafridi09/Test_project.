@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Management - edu Admin - TIRAH</title>
+    <meta name="description" content="Portal management for edu/TIRAH Admin.">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style type="text/tailwindcss">
+        @theme {
+            --color-brand: #0D7A94;
+            --color-dark: #191817;
+            --color-soft-sage: #F1F5F2;
+            --color-deep-forest: #123B35;
+            --color-muted-sage: #E3ECE6;
+            --font-body: system-ui;
+            --font-headings: Arial;
+        }
+        @custom-variant dark-theme (&:where(.dark-theme, .dark-theme *));
+    </style>
+</head>
+<body class="m-0 min-h-screen bg-soft-sage font-body leading-[normal] text-dark dark-theme:bg-dark dark-theme:text-[#a9bdb1]">
+    <header class="fixed left-4 top-0 z-[2] w-[calc(100%-2rem)] max-[640px]:left-2 max-[640px]:w-[calc(100%-1rem)] rounded-bl-2xl rounded-br-2xl border-b border-[rgba(16,27,23,0.15)] backdrop-blur-[12px] dark-theme:border-[rgba(169,189,177,0.2)] dark-theme:bg-transparent">
+        <div class="mx-auto flex w-full items-center justify-between gap-4 px-[clamp(1.25rem,5vw,4rem)] py-[0.6rem] max-[600px]:flex-wrap max-[600px]:px-6 max-[600px]:py-[0.55rem]">
+            <nav class="header-nav flex items-center gap-5 max-[600px]:gap-[0.8rem]" aria-label="Main navigation">
+                <a class="relative text-inherit no-underline transition-colors duration-300 hover:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/edu.tirah.html">Home</a>
+                <a class="relative text-inherit no-underline transition-colors duration-300 hover:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/edu.tirah.html#about">About</a>
+                <a class="relative text-inherit no-underline transition-colors duration-300 hover:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/edu.tirah.html#contact">Contact</a>
+            </nav>
+            <a class="m-0 select-none text-[1.1rem] font-bold font-headings tracking-[.04em] text-dark dark-theme:text-white" href="#">edu<span class="text-brand">/</span>Admin<span class="text-brand">.</span></a>
+            <div class="flex items-center gap-5 max-[600px]:gap-[0.8rem]">
+                <a class="relative text-dark no-underline transition-colors duration-300 hover:text-brand dark-theme:text-white after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/login">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-h-[calc(100vh-3rem)] pt-28 pb-24 relative overflow-y-auto">
+        <div class="mx-auto w-full max-w-7xl px-[clamp(1.5rem,5vw,3rem)]">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <aside id="admin-aside" class="hidden lg:flex flex-col gap-1.5 w-[280px] shrink-0 sticky top-28 h-[calc(100vh-28rem)] overflow-y-auto pr-4">
+                    <h3 class="m-0 mb-4 px-4 text-xs uppercase tracking-[0.2em] font-bold text-slate-500 dark-theme:text-[#a9bdb1]/70">Portal Management</h3>
+                    <button class="portal-nav-item flex h-11 w-full items-center justify-between gap-3 px-4 py-3 border border-brand bg-white/70 rounded-none text-sm font-bold text-brand transition-colors dark-theme:border-brand dark-theme:bg-white/5 dark-theme:text-brand" data-portal="students" aria-current="true">
+                        <span>Students Manage</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button class="portal-nav-item flex h-11 w-full items-center justify-between gap-3 px-4 py-3 border border-[#DCE5DF] bg-white/70 rounded-none text-sm font-bold text-dark transition-colors hover:border-brand hover:text-brand dark-theme:border-white/10 dark-theme:bg-white/5 dark-theme:text-white dark-theme:hover:border-brand dark-theme:hover:text-brand" data-portal="teachers">
+                        <span>Teachers Manage</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button class="portal-nav-item flex h-11 w-full items-center justify-between gap-3 px-4 py-3 border border-[#DCE5DF] bg-white/70 rounded-none text-sm font-bold text-dark transition-colors hover:border-brand hover:text-brand dark-theme:border-white/10 dark-theme:bg-white/5 dark-theme:text-white dark-theme:hover:border-brand dark-theme:hover:text-brand" data-portal="staff">
+                        <span>Staff Manage</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                    <button class="portal-nav-item flex h-11 w-full items-center justify-between gap-3 px-4 py-3 border border-[#DCE5DF] bg-white/70 rounded-none text-sm font-bold text-dark transition-colors hover:border-brand hover:text-brand dark-theme:border-white/10 dark-theme:bg-white/5 dark-theme:text-white dark-theme:hover:border-brand dark-theme:hover:text-brand" data-portal="parents">
+                        <span>Parents Manage</span>
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </aside>
+
+                <div class="flex-1 min-w-0">
+                    <header class="mb-10 text-center">
+                        <h2 class="m-0 font-headings text-[clamp(2rem,5vw,3rem)] font-bold tracking-[.06em] text-dark dark-theme:text-white">Portal Management<span class="text-brand">.</span></h2>
+                        <p class="mt-3 text-[1.1rem]">Manage students, teachers, staff, and parents.</p>
+                    </header>
+
+                    <div class="grid gap-6 md:grid-cols-3 lg:grid-cols-4">
+                        <div class="border border-[#DCE5DF] bg-white/70 p-6 rounded-none shadow-sm dark-theme:border-white/10 dark-theme:bg-white/5">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="m-0 text-sm font-bold text-slate-500 dark-theme:text-[#a9bdb1]/70">Total Students</p>
+                                    <p class="m-0 text-[1.7rem] font-bold text-dark dark-theme:text-white">—</p>
+                                </div>
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-[#DCE5DF] bg-muted-sage text-brand dark-theme:border-white/10 dark-theme:bg-dark dark-theme:text-white"><i class="fa-solid fa-users"></i></div>
+                            </div>
+                        </div>
+                        <div class="border border-[#DCE5DF] bg-white/70 p-6 rounded-none shadow-sm dark-theme:border-white/10 dark-theme:bg-white/5">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="m-0 text-sm font-bold text-slate-500 dark-theme:text-[#a9bdb1]/70">Total Teachers</p>
+                                    <p class="m-0 text-[1.7rem] font-bold text-dark dark-theme:text-white">—</p>
+                                </div>
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-[#DCE5DF] bg-muted-sage text-brand dark-theme:border-white/10 dark-theme:bg-dark dark-theme:text-white"><i class="fa-solid fa-chalkboard-teacher"></i></div>
+                            </div>
+                        </div>
+                        <div class="border border-[#DCE5DF] bg-white/70 p-6 rounded-none shadow-sm dark-theme:border-white/10 dark-theme:bg-white/5">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="m-0 text-sm font-bold text-slate-500 dark-theme:text-[#a9bdb1]/70">Total Staff</p>
+                                    <p class="m-0 text-[1.7rem] font-bold text-dark dark-theme:text-white">—</p>
+                                </div>
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-[#DCE5DF] bg-muted-sage text-brand dark-theme:border-white/10 dark-theme:bg-dark dark-theme:text-white"><i class="fa-solid fa-id-card"></i></div>
+                            </div>
+                        </div>
+                        <div class="border border-[#DCE5DF] bg-white/70 p-6 rounded-none shadow-sm dark-theme:border-white/10 dark-theme:bg-white/5">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="m-0 text-sm font-bold text-slate-500 dark-theme:text-[#a9bdb1]/70">Total Parents</p>
+                                    <p class="m-0 text-[1.7rem] font-bold text-dark dark-theme:text-white">—</p>
+                                </div>
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-[#DCE5DF] bg-muted-sage text-brand dark-theme:border-white/10 dark-theme:bg-dark dark-theme:text-white"><i class="fa-solid fa-briefcase"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav id="floatnav" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[3] max-w-[400px] max-[640px]:max-w-[calc(100%-1rem)] rounded-[2rem] border border-[rgba(16,27,23,0.15)] bg-white/40 px-4 py-[0.55rem] backdrop-blur-[12px] dark-theme:border-white/10 dark-theme:bg-white/10 transition-all duration-300">
+        <div class="flex items-center justify-between gap-2 min-w-0">
+            <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap shrink-0" id="floatnav-left">
+                <a class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white" title="Dashboard" aria-label="Dashboard">
+                    <i class="fa-solid fa-gauge-high text-sm"></i>
+                </a>
+                <a class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-transparent text-dark hover:bg-muted-sage hover:text-brand transition-colors duration-300 dark-theme:text-[#a9bdb1] dark-theme:hover:bg-white/10 dark-theme:hover:text-brand" title="Attendance Management" aria-label="Attendance Management">
+                    <i class="fa-solid fa-calendar-check text-sm"></i>
+                </a>
+            </div>
+            <button id="floatnav-toggle" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[rgba(16,27,23,0.15)] text-brand hover:bg-muted-sage transition-colors duration-300 dark-theme:border-white/10 dark-theme:text-brand dark-theme:hover:bg-white/10" title="Expand navigation" aria-label="Expand navigation" aria-expanded="true">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            <div class="flex items-center gap-2" id="floatnav-right">
+                <a class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-transparent text-dark hover:bg-muted-sage hover:text-brand transition-colors duration-300 dark-theme:text-[#a9bdb1] dark-theme:hover:bg-white/10 dark-theme:hover:text-brand" title="Notifications" aria-label="Notifications">
+                    <i class="fa-solid fa-bell text-sm"></i>
+                    <span class="absolute top-[1px] right-[1px] flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-brand text-[10px] font-medium text-white">3</span>
+                </a>
+                <a class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-transparent text-dark hover:bg-muted-sage hover:text-brand transition-colors duration-300 dark-theme:text-[#a9bdb1] dark-theme:hover:bg-white/10 dark-theme:hover:text-brand" title="Profile" aria-label="Profile">
+                    <i class="fa-solid fa-user text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <footer class="lg:fixed bottom-0 left-0 z-[2] w-full bg-soft-sage dark-theme:bg-dark">
+        <div class="mx-auto flex w-full items-center justify-between gap-4 px-[clamp(1.25rem,5vw,4rem)] py-4 max-[600px]:flex-col max-[600px]:text-center">
+            <div>
+                <p class="m-0 text-[1.0rem]">© 2026 TIRAH. All rights reserved.</p>
+            </div>
+            <div class="flex flex-wrap gap-4 max-[600px]:justify-center">
+                <a class="relative text-[#111827] no-underline transition-colors duration-300 hover:text-brand dark-theme:text-[#a9bdb1] after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/edu/edu.tirah.html">Education</a>
+                <span class="text-brand">|</span>
+                <a class="relative text-[#111827] no-underline transition-colors duration-300 hover:text-brand dark-theme:text-[#a9bdb1] after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="/blogs">Blogs</a>
+                <span class="text-brand">|</span>
+                <a class="relative text-[#111827] no-underline transition-colors duration-300 hover:text-brand dark-theme:text-[#a9bdb1] after:absolute after:-bottom-[0.15em] after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100" href="https://services.tirah.org" target="_blank">Services</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('h2').addEventListener('dblclick', () => {
+            document.body.classList.toggle('dark-theme');
+        });
+
+        const toggleBtn = document.querySelector('#floatnav-toggle');
+        const leftGroup = document.querySelector('#floatnav-left');
+        const rightGroup = document.querySelector('#floatnav-right');
+        let collapsed = false;
+
+        toggleBtn.addEventListener('click', () => {
+            collapsed = !collapsed;
+            if (collapsed) {
+                leftGroup.classList.add('hidden');
+                toggleBtn.setAttribute('title', 'Expand navigation');
+                toggleBtn.setAttribute('aria-label', 'Expand navigation');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+                toggleBtn.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
+            } else {
+                leftGroup.classList.remove('hidden');
+                toggleBtn.setAttribute('title', 'Collapse navigation');
+                toggleBtn.setAttribute('aria-label', 'Collapse navigation');
+                toggleBtn.setAttribute('aria-expanded', 'true');
+                toggleBtn.querySelector('i').classList.replace('fa-bars', 'fa-xmark');
+            }
+        });
+
+        const navItems = document.querySelectorAll('.portal-nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(i => {
+                    i.classList.remove('border-brand', 'bg-white/70', 'text-brand');
+                    i.classList.add('border-[#DCE5DF]', 'text-dark');
+                    i.removeAttribute('aria-current');
+                    i.querySelector('i').classList.remove('text-brand');
+                });
+                item.classList.remove('border-[#DCE5DF]', 'text-dark');
+                item.classList.add('border-brand', 'bg-white/70', 'text-brand');
+                item.setAttribute('aria-current', 'true');
+                item.querySelector('i').classList.add('text-brand');
+            });
+        });
+    </script>
+</body>
+</html>
